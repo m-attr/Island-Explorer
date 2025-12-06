@@ -1,0 +1,14 @@
+AskName,100,2,555
+mat,0,1,4
+sample1,1222,3,55
+sample2,12,2,10
+sample3,1,1,9
+sample4,1,2leader,70,1,744
+D,490,2,212
+WWWWWWWWWWW,300,2,5
+da,0,4,,1
+bruh,105,4,7
+waht,1120,3,1074
+W,1610,4,1069
+ad,0,4,1
+Matt,60,1,25

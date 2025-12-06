@@ -1,0 +1,341 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{73B1F122-2FE6-4C22-BE4B-2A697364CD3E}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Snake</RootNamespace>
+    <AssemblyName>Snake</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Win32.Registry, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Win32.Registry.4.7.0\lib\net461\Microsoft.Win32.Registry.dll</HintPath>
+    </Reference>
+    <Reference Include="NAudio, Version=2.2.1.0, Culture=neutral, PublicKeyToken=e279aa5131008a41, processorArchitecture=MSIL">
+      <HintPath>..\packages\NAudio.2.2.1\lib\net472\NAudio.dll</HintPath>
+    </Reference>
+    <Reference Include="NAudio.Asio, Version=2.2.1.0, Culture=neutral, PublicKeyToken=e279aa5131008a41, processorArchitecture=MSIL">
+      <HintPath>..\packages\NAudio.Asio.2.2.1\lib\netstandard2.0\NAudio.Asio.dll</HintPath>
+    </Reference>
+    <Reference Include="NAudio.Core, Version=2.2.1.0, Culture=neutral, PublicKeyToken=e279aa5131008a41, processorArchitecture=MSIL">
+      <HintPath>..\packages\NAudio.Core.2.2.1\lib\netstandard2.0\NAudio.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NAudio.Midi, Version=2.2.1.0, Culture=neutral, PublicKeyToken=e279aa5131008a41, processorArchitecture=MSIL">
+      <HintPath>..\packages\NAudio.Midi.2.2.1\lib\netstandard2.0\NAudio.Midi.dll</HintPath>
+    </Reference>
+    <Reference Include="NAudio.Wasapi, Version=2.2.1.0, Culture=neutral, PublicKeyToken=e279aa5131008a41, processorArchitecture=MSIL">
+      <HintPath>..\packages\NAudio.Wasapi.2.2.1\lib\netstandard2.0\NAudio.Wasapi.dll</HintPath>
+    </Reference>
+    <Reference Include="NAudio.WinForms, Version=2.2.1.0, Culture=neutral, PublicKeyToken=e279aa5131008a41, processorArchitecture=MSIL">
+      <HintPath>..\packages\NAudio.WinForms.2.2.1\lib\net472\NAudio.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="NAudio.WinMM, Version=2.2.1.0, Culture=neutral, PublicKeyToken=e279aa5131008a41, processorArchitecture=MSIL">
+      <HintPath>..\packages\NAudio.WinMM.2.2.1\lib\netstandard2.0\NAudio.WinMM.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Security.AccessControl, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.AccessControl.4.7.0\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.4.7.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Forms\Controls.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Controls.Designer.cs">
+      <DependentUpon>Controls.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FullMapView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FullMapView.Designer.cs">
+      <DependentUpon>FullMapView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Credits.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Credits.Designer.cs">
+      <DependentUpon>Credits.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\GameOverStats.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\GameOverStats.Designer.cs">
+      <DependentUpon>GameOverStats.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\GamePause.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\GamePause.Designer.cs">
+      <DependentUpon>GamePause.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Win.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Win.Designer.cs">
+      <DependentUpon>Win.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\GameSetDifficulty.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\GameSetDifficulty.Designer.cs">
+      <DependentUpon>GameSetDifficulty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Leaderboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Leaderboard.Designer.cs">
+      <DependentUpon>Leaderboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Setting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setting.Designer.cs">
+      <DependentUpon>Setting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SignMessage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SignMessage.Designer.cs">
+      <DependentUpon>SignMessage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GameSoundManager.cs" />
+    <Compile Include="Forms\Home.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Home.Designer.cs">
+      <DependentUpon>Home.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GameTile\TileSpikes.cs" />
+    <Compile Include="Levels\MapIslandGeneration.cs" />
+    <Compile Include="Characters\PathFinding_Astar.cs" />
+    <Compile Include="Levels\Board.cs" />
+    <Compile Include="Characters\CharacterEnemyChaser.cs" />
+    <Compile Include="Forms\GamePlay.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\GamePlay.designer.cs">
+      <DependentUpon>GamePlay.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GameDrawingLogic.cs" />
+    <Compile Include="GameStateManager.cs" />
+    <Compile Include="GameTile\GameTile.cs" />
+    <Compile Include="GameTile\GameTileManager.cs" />
+    <Compile Include="GameTimeLogic.cs" />
+    <Compile Include="Levels\GameLevelLogic.cs" />
+    <Compile Include="MiniMap.cs" />
+    <Compile Include="Characters\PathFinding_Node.cs" />
+    <Compile Include="Levels\PerlinNoise.cs" />
+    <Compile Include="Position.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Levels\Rewards.cs" />
+    <Compile Include="Characters\CharacterPlayer.cs" />
+    <Compile Include="GameTile\TileExplosion.cs" />
+    <Compile Include="GameTile\TileButton.cs" />
+    <Compile Include="GameTile\TileFlower.cs" />
+    <Compile Include="GameTile\TileKey.cs" />
+    <Compile Include="GameTile\TileTeleportation.cs" />
+    <Compile Include="GameTile\TileWater.cs" />
+    <Compile Include="GameTile\TileSign.cs" />
+    <Compile Include="GameTile\TileTeleportationFixed.cs" />
+    <EmbeddedResource Include="Forms\Controls.resx">
+      <DependentUpon>Controls.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Credits.resx">
+      <DependentUpon>Credits.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FullMapView.resx">
+      <DependentUpon>FullMapView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\GameOverStats.resx">
+      <DependentUpon>GameOverStats.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\GamePause.resx">
+      <DependentUpon>GamePause.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Leaderboard.resx">
+      <DependentUpon>Leaderboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SignMessage.resx">
+      <DependentUpon>SignMessage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Win.resx">
+      <DependentUpon>Win.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\GamePlay.resx">
+      <DependentUpon>GamePlay.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\GameSetDifficulty.resx">
+      <DependentUpon>GameSetDifficulty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Home.resx">
+      <DependentUpon>Home.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\winner-trumpet-fanfare-soundroll-1-00-03.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Coin.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\HillBack.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\HillFront.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\HillFrontCornerLeft.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\HillFrontCornerRight.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\HillSideCornerLeft.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\HillSideCornerRight.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\HillSideLeft.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\HillSideRight.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\HillCentre.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\HillBackUp.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\19 - Where The Winds Roam.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\16 - The Calm Before The Storm.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Water.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sign.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\buttondown.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\explosion.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\teleport.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\buttonup.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Key.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Grass.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\spike.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Flower.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\characterLEFT.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\characterRIGHT.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\characterUP.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\characterDOWN.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\background_image.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\slime.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\tragic-piano-game-over-music-gfx-sounds-1-00-08.wav" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
